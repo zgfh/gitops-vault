@@ -32,46 +32,6 @@ checksum:
 sboms:
   - artifacts: archive
 
-dockers:
-  - image_templates:
-      - "ghcr.io/zgfh/gitops-vault:{{ .Version }}-amd64"
-    goos: linux
-    goarch: amd64
-    use: buildx
-    dockerfile: Dockerfile
-    build_flag_templates:
-      - "--platform=linux/amd64"
-      - "--label=org.opencontainers.image.title={{ .ProjectName }}"
-      - "--label=org.opencontainers.image.description=GitOps secret desensitization tool"
-      - "--label=org.opencontainers.image.version={{ .Version }}"
-      - "--label=org.opencontainers.image.revision={{ .FullCommit }}"
-      - "--label=org.opencontainers.image.created={{ .Date }}"
-
-  - image_templates:
-      - "ghcr.io/zgfh/gitops-vault:{{ .Version }}-arm64"
-    goos: linux
-    goarch: arm64
-    use: buildx
-    dockerfile: Dockerfile
-    build_flag_templates:
-      - "--platform=linux/arm64"
-      - "--label=org.opencontainers.image.title={{ .ProjectName }}"
-      - "--label=org.opencontainers.image.description=GitOps secret desensitization tool"
-      - "--label=org.opencontainers.image.version={{ .Version }}"
-      - "--label=org.opencontainers.image.revision={{ .FullCommit }}"
-      - "--label=org.opencontainers.image.created={{ .Date }}"
-
-docker_manifests:
-  - name_template: "ghcr.io/zgfh/gitops-vault:{{ .Version }}"
-    image_templates:
-      - "ghcr.io/zgfh/gitops-vault:{{ .Version }}-amd64"
-      - "ghcr.io/zgfh/gitops-vault:{{ .Version }}-arm64"
-
-  - name_template: "ghcr.io/zgfh/gitops-vault:latest"
-    image_templates:
-      - "ghcr.io/zgfh/gitops-vault:{{ .Version }}-amd64"
-      - "ghcr.io/zgfh/gitops-vault:{{ .Version }}-arm64"
-
 brews:
   - name: gitops-vault
     repository:
