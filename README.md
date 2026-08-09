@@ -1,3 +1,5 @@
+
+
 # gitops-vault
 
 > GitOps 仓库密钥脱敏工具 — 把明文密钥锁进保险箱，放心提交到 Git。
@@ -85,6 +87,7 @@ gitops-vault decrypt ./manifests
 | `gitops-vault decrypt [path]` | 将占位符恢复为原始值 |
 | `gitops-vault scan [path]` | 只报告，不做修改 |
 | `gitops-vault encrypt-value --key NAME VAL` | 加密单个值，输出占位符（手动粘贴到 YAML） |
+| `gitops-vault decrypt-value [placeholder]` | 解密单个占位符，输出原始值 |
 
 ### 手动加密单个值
 
